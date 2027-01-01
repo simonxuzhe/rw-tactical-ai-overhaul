@@ -31,6 +31,7 @@ class MatchResult:
     tactical_team_id: int
     vanilla_team_id: int
     ai_difficulty: int
+    vanilla_eco_mult: float
     speed: float
     worker_id: int
     winner_team: int | None
@@ -56,6 +57,7 @@ class MatchResult:
             "tactical_team_id": self.tactical_team_id,
             "vanilla_team_id": self.vanilla_team_id,
             "ai_difficulty": self.ai_difficulty,
+            "vanilla_eco_mult": self.vanilla_eco_mult,
             "speed": self.speed,
             "worker_id": self.worker_id,
             "winner_team": self.winner_team,
@@ -254,6 +256,7 @@ def run_match(
     mod_src_dir: Path = DEFAULT_MOD_SRC,
     workers_root: Path | None = None,
     ai_difficulty: int = 1,
+    vanilla_eco_mult: float = 1.0,
     speed: float = 20.0,
     max_wall_seconds: float = 180.0,
     poll_interval: float = 1.0,
@@ -270,7 +273,7 @@ def run_match(
     prepare_worker_dir(worker_dir, rw_install_dir)
 
     mod_dst = worker_dir / "mods" / "units" / "rw-tactical-ai-ab-bench"
-    render_mod(mod_src_dir, mod_dst, params, tactical_team_id=tactical_team_id)
+    render_mod(mod_src_dir, mod_dst, params, tactical_team_id=tactical_team_id, vanilla_eco_mult=vanilla_eco_mult)
 
     rpc_port = base_rpc_port + worker_id
     net_port = base_net_port + worker_id
@@ -466,6 +469,7 @@ def run_match(
         tactical_team_id=tactical_team_id,
         vanilla_team_id=vanilla_team_id,
         ai_difficulty=ai_difficulty,
+        vanilla_eco_mult=vanilla_eco_mult,
         speed=speed,
         worker_id=worker_id,
         winner_team=winner_team,

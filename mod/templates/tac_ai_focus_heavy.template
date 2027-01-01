@@ -23,7 +23,7 @@ addWaypoint_target_nearestUnit_maxRange: 580
 addWaypoint_target_mapMustBeReachable: false
 
 [hiddenAction_tacFocusEcoPush]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_experimental', withinRange=617, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_hv_artillery', withinRange=580, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_hv_eco', withinRange=560, greaterThan=0)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_experimental', withinRange=617, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_hv_artillery', withinRange=580, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_hv_eco', withinRange=464, greaterThan=0)
 debugMessage: [TAC-FOCUS-ECO] team=%{self.teamId()}
 addActionCooldownTime: 8s
 addWaypoint_type: attack
@@ -31,5 +31,5 @@ addWaypoint_prepend: true
 addWaypoint_maxTime: 8s
 addWaypoint_target_nearestUnit_tagged: tac_hv_eco
 addWaypoint_target_nearestUnit_team: enemy
-addWaypoint_target_nearestUnit_maxRange: 560
+addWaypoint_target_nearestUnit_maxRange: 464
 addWaypoint_target_mapMustBeReachable: false

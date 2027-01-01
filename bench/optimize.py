@@ -39,7 +39,8 @@ def main() -> None:
     parser.add_argument("--maps", nargs="+", default=DEFAULT_MAPS, help="List of skirmish .tmx map names")
     parser.add_argument("--speed", type=float, default=20.0, help="overrideDeltaSpeed multiplier")
     parser.add_argument("--max-wall", type=float, default=180.0, help="Max real-world seconds per match")
-    parser.add_argument("--difficulty", type=int, default=1, help="AI difficulty (0=Med, 1=Hard, 2=VeryHard)")
+    parser.add_argument("--difficulty", type=int, default=1, help="AI difficulty (0=Med, 1=Hard, 2=VeryHard, 3=Impossible)")
+    parser.add_argument("--vanilla-eco-mult", type=float, default=1.0, help="Benchmark-only enemy extractor income multiplier (e.g. 3.75)")
     parser.add_argument("--repeats", type=int, default=1, help="Paired repeats per map")
     parser.add_argument("--seed", type=int, default=42, help="RNG seed")
     parser.add_argument("--history", type=Path, default=Path("bench/opt_history.jsonl"), help="Optimization log JSONL")
@@ -78,6 +79,7 @@ def main() -> None:
             speed=args.speed,
             max_wall_seconds=args.max_wall,
             ai_difficulty=args.difficulty,
+            vanilla_eco_mult=args.vanilla_eco_mult,
             repeats=args.repeats,
             out_jsonl=args.results,
             label="gen0_baseline",
@@ -122,6 +124,7 @@ def main() -> None:
                 speed=args.speed,
                 max_wall_seconds=args.max_wall,
                 ai_difficulty=args.difficulty,
+                vanilla_eco_mult=args.vanilla_eco_mult,
                 repeats=args.repeats,
                 out_jsonl=args.results,
                 label=label,

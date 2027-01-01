@@ -2,7 +2,7 @@
 autoTriggerCheckRate: every8Frames
 
 [hiddenAction_tacAirSnipeEco]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInTeam(withTag='tac_hv_air', greaterThan=3)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInTeam(withTag='tac_hv_air', greaterThan=1)
 debugMessage: [TAC-AIR-SNIPE] team=%{self.teamId()}
 addActionCooldownTime: 14s
 addWaypoint_type: attackMove

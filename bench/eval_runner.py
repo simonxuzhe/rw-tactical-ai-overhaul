@@ -66,6 +66,7 @@ def evaluate_params(
     speed: float = 20.0,
     max_wall_seconds: float = 180.0,
     ai_difficulty: int = 1,
+    vanilla_eco_mult: float = 1.0,
     repeats: int = 1,
     out_jsonl: Path | None = None,
     label: str = "eval",
@@ -102,6 +103,7 @@ def evaluate_params(
                 rw_install_dir=rw_install_dir,
                 mod_src_dir=mod_src_dir,
                 ai_difficulty=ai_difficulty,
+                vanilla_eco_mult=vanilla_eco_mult,
                 speed=speed,
                 max_wall_seconds=max_wall_seconds,
                 base_rpc_port=base_rpc_port,
@@ -150,7 +152,8 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=2, help="Parallel headless JVM workers")
     parser.add_argument("--speed", type=float, default=20.0, help="overrideDeltaSpeed multiplier")
     parser.add_argument("--max-wall", type=float, default=180.0, help="Max real-world seconds per match")
-    parser.add_argument("--difficulty", type=int, default=1, help="AI difficulty (0=Med, 1=Hard, 2=VeryHard)")
+    parser.add_argument("--difficulty", type=int, default=1, help="AI difficulty (0=Med, 1=Hard, 2=VeryHard, 3=Impossible)")
+    parser.add_argument("--vanilla-eco-mult", type=float, default=1.0, help="Benchmark-only enemy extractor income multiplier (e.g. 3.75 for Impossible)")
     parser.add_argument("--repeats", type=int, default=1, help="Number of paired repeats per map")
     parser.add_argument("--out", type=Path, default=Path("bench/results.jsonl"), help="Output JSONL log path")
     parser.add_argument("--label", type=str, default="eval", help="Label for this evaluation batch")
@@ -159,7 +162,7 @@ def main() -> None:
     params = load_params(args.params) if args.params else default_params()
     print(
         f"Evaluating '{args.label}' on {len(args.maps)} map(s) x 2 sides x {args.repeats} repeat(s) "
-        f"(workers={args.workers}, speed={args.speed}, max_wall={args.max_wall}s, diff={args.difficulty})"
+        f"(workers={args.workers}, speed={args.speed}, max_wall={args.max_wall}s, diff={args.difficulty}, van_eco={args.vanilla_eco_mult}x)"
     )
     summary, _ = evaluate_params(
         params,
@@ -168,6 +171,7 @@ def main() -> None:
         speed=args.speed,
         max_wall_seconds=args.max_wall,
         ai_difficulty=args.difficulty,
+        vanilla_eco_mult=args.vanilla_eco_mult,
         repeats=args.repeats,
         out_jsonl=args.out,
         label=args.label,

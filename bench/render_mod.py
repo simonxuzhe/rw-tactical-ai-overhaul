@@ -304,11 +304,44 @@ def validate_mod_dir(mod_dir: Path) -> list[str]:
     return errors
 
 
+def _apply_bench_vanilla_eco_mult(dst_dir: Path, tactical_team_id: int, vanilla_eco_mult: float) -> None:
+    """Benchmark-only: grant enemy AI extractors extra income to simulate Impossible's 3.75x multiplier."""
+    extra = vanilla_eco_mult - 1.0
+    if extra <= 0.001:
+        return
+    # Exact vanilla generation_resources per 0.667s (40-frame default): T1=8, T2=12, T3=20.
+    # Over a 2.0s cooldown (3 ticks), base incomes are exact integers: T1=24, T2=36, T3=60.
+    # For 3.75x (extra=2.75), bonuses are exact whole numbers: T1=66, T2=99, T3=165 per 2s!
+    extractor_rates_per_2s = {
+        "extractor_t1.ini": 24.0,
+        "extractor_t2.ini": 36.0,
+        "extractor_t3.ini": 60.0,
+        "extractor_t3_reinforced.ini": 60.0,
+    }
+    econ_dir = dst_dir / "units" / "economy"
+    for fname, base_2s in extractor_rates_per_2s.items():
+        path = econ_dir / fname
+        if not path.exists():
+            continue
+        bonus = int(round(base_2s * extra))
+        if bonus <= 0:
+            continue
+        block = (
+            "\n[hiddenAction_benchVanillaEcoMult]\n"
+            f"autoTrigger: if self.isControlledByAI() and self.completed and self.teamId() != {tactical_team_id}\n"
+            "addActionCooldownTime: 2s\n"
+            f"addResources: credits={bonus}\n"
+        )
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write(block)
+
+
 def render_mod(
     mod_src_dir: str | Path,
     dst_dir: str | Path,
     params: dict[str, Any],
     tactical_team_id: int | None = None,
+    vanilla_eco_mult: float = 1.0,
 ) -> Path:
     src = Path(mod_src_dir).resolve()
     dst = Path(dst_dir).resolve()
@@ -319,6 +352,8 @@ def render_mod(
     _apply_params(dst, params)
     if tactical_team_id is not None:
         _apply_ab_isolation(dst, tactical_team_id)
+        if vanilla_eco_mult > 1.001:
+            _apply_bench_vanilla_eco_mult(dst, tactical_team_id, vanilla_eco_mult)
 
     errors = validate_mod_dir(dst)
     if errors:

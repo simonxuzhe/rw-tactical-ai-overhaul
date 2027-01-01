@@ -1,6 +1,6 @@
 [hiddenAction_tacQueueAirFactory]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2204 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
-addActionCooldownTime: 40s
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 1800 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 35s
 alsoQueueAction: tacDoBuildAirFactory
 
 [hiddenAction_tacDoBuildAirFactory]
@@ -23,8 +23,8 @@ debugMessage: [TAC-BUILD-MECHFAC] team=%{self.teamId()}
 spawnUnits: mechFactoryT2(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=160)
 
 [hiddenAction_tacQueueRepairBay]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 3200 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
-addActionCooldownTime: 55s
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2200 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 40s
 alsoQueueAction: tacDoBuildRepairBay
 
 [hiddenAction_tacDoBuildRepairBay]
@@ -35,8 +35,8 @@ debugMessage: [TAC-BUILD-REPBAY] team=%{self.teamId()}
 spawnUnits: repairBay(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=130)
 
 [hiddenAction_tacQueueLaserDef]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2800 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
-addActionCooldownTime: 48s
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2138 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 35s
 alsoQueueAction: tacDoBuildLaserDef
 
 [hiddenAction_tacDoBuildLaserDef]
