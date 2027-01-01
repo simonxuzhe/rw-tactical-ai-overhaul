@@ -45,6 +45,28 @@
    - 槽位 3（`teamId=2`，Team B）：**AI - Medium（纯原版 AI）**
    开局屏幕弹出 `[A/B Bench] Tactical AI ACTIVE on TeamId=1 (Other AI = Pure Vanilla)` 即表示隔离生效！
 
+## 无头真引擎自动化 A/B 批量评测 & 参数寻优（`bench/`）
+
+无需手动开窗口观战，也不接管鼠标键盘——直接驱动 PC 版 *Rusted Warfare* v1.15 内置无头模式（`-nodisplay -nosound -nomusic -nologfile -debug <port>:127.0.0.1`），通过 TCP ScriptEngine RPC 自动开启对称 2-AI 观战对局（Slot 0 观战，Slot 1/2 交换阵营跑公平 A/B 对照），并隔离到独立的 `bench/.workers/w{id}` 目录运行，**不污染游戏本体 `preferences.ini`**。
+
+> 注：2 人图 Slot 2 无初始基地，因此默认使用 4 人对称图（`[p4]Desert (4p).tmx`、`[p4]Lava Vortex (4p).tmx`），开局验证双 AI 均存活且正确加载 A/B 隔离包。
+
+```powershell
+# 1. 对当前参数跑一次对称 A/B 批量评测（每张图自动互换 TeamId=1 与 TeamId=2）
+python -m bench.eval_runner --maps "[p4]Desert (4p).tmx" "[p4]Lava Vortex (4p).tmx" --workers 2 --speed 20 --max-wall 180
+
+# 2. 启动进化搜索自动寻优（第 0 代跑基线，之后每代变异并自动保存最优到 bench/best_params.json）
+python -m bench.optimize --generations 5 --pop-size 4 --workers 2 --speed 20 --max-wall 180
+
+# 3. 支持断点续跑
+python -m bench.optimize --resume --generations 5
+
+# 4. 将最优参数一键回写到正式版 mod/ 并自动做静态校验
+python -m bench.apply_params bench/best_params.json
+```
+
+可调参数定义在 `bench/params.py`（共 16 项零作弊参数）：矿机升阶门槛（T2/T3/超频）、基地工业区密铺门槛（空军厂/T2 机械厂/修理湾/激光防线/实验厂/工厂上限）、主力残血撤退与恢复比例（地面/空军），以及集火探测距离（重火力/经济/防空/破盾，硬上限 `<= 1000`）。
+
 ## 目录结构
 
 ```text
@@ -57,6 +79,13 @@ rw-tactical-ai-overhaul/
 │       ├── defense/            # 全系炮塔、防空炮、核/反核井
 │       ├── economy/            # 矿机（含加固 T3）、制造器、机甲工厂
 │       └── support/            # 机动维修工程单位
+├── bench/                      # 无头真引擎 A/B 评测与进化寻优平台
+│   ├── params.py               # 16 项零作弊参数定义与变异算子
+│   ├── render_mod.py           # 参数注入、公平 A/B 隔离与静态校验
+│   ├── rw_headless.py          # 隔离工作目录与 TCP RPC 无头对局驱动
+│   ├── eval_runner.py          # 对称并行批量评测器
+│   ├── optimize.py             # 进化搜索参数寻优器
+│   └── apply_params.py         # 最优参数一键回写正式版 mod/
 ├── scripts/
 │   ├── pack-and-push-mumu.ps1  # 打包正式版 .rwmod 并推送到 MuMu 下载目录与游戏 Mod 目录
 │   ├── build-ab-bench.ps1      # 生成公平 A/B 对照测试包（指定 teamId 启用战术 AI）

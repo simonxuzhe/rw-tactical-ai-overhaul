@@ -18,3 +18,10 @@ desktop.ini
 # Temporary / backup files
 *.tmp
 *.bak
+
+# Headless benchmark runtime & raw logs
+bench/.workers/
+bench/results.jsonl
+bench/opt_history.jsonl
+__pycache__/
+*.pyc
