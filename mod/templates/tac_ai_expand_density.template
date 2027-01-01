@@ -1,0 +1,59 @@
+[hiddenAction_tacQueueAirFactory]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2400 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 40s
+alsoQueueAction: tacDoBuildAirFactory
+
+[hiddenAction_tacDoBuildAirFactory]
+price: 1000
+buildSpeed: 12s
+whenBuilding_cannotMove: true
+debugMessage: [TAC-BUILD-AIRFAC] team=%{self.teamId()}
+spawnUnits: airFactory(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=140)
+
+[hiddenAction_tacQueueMechFactoryT2]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 6500 and numberOfUnitsInTeam(withTag='tac_prod_factory', lessThan=4) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 50s
+alsoQueueAction: tacDoBuildMechFactoryT2
+
+[hiddenAction_tacDoBuildMechFactoryT2]
+price: 5000
+buildSpeed: 22s
+whenBuilding_cannotMove: true
+debugMessage: [TAC-BUILD-MECHFAC] team=%{self.teamId()}
+spawnUnits: mechFactoryT2(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=160)
+
+[hiddenAction_tacQueueRepairBay]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 3200 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 55s
+alsoQueueAction: tacDoBuildRepairBay
+
+[hiddenAction_tacDoBuildRepairBay]
+price: 1500
+buildSpeed: 12s
+whenBuilding_cannotMove: true
+debugMessage: [TAC-BUILD-REPBAY] team=%{self.teamId()}
+spawnUnits: repairBay(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=130)
+
+[hiddenAction_tacQueueLaserDef]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2800 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 48s
+alsoQueueAction: tacDoBuildLaserDef
+
+[hiddenAction_tacDoBuildLaserDef]
+price: 1200
+buildSpeed: 10s
+whenBuilding_cannotMove: true
+debugMessage: [TAC-BUILD-LASERDEF] team=%{self.teamId()}
+spawnUnits: laserDefence(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=130)
+
+[hiddenAction_tacQueueExpFactory]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 12500 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=2) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+addActionCooldownTime: 75s
+alsoQueueAction: tacDoBuildExpFactory
+
+[hiddenAction_tacDoBuildExpFactory]
+price: 11000
+buildSpeed: 30s
+whenBuilding_cannotMove: true
+debugMessage: [TAC-BUILD-EXPFAC] team=%{self.teamId()}
+spawnUnits: experimentalLandFactory(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=180)

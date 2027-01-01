@@ -22,8 +22,13 @@
 ### v0.4 进攻节奏、空军集群解锁 & A/B 对照测试器
 - [x] **解决开局不出兵/防速推**：下调前期矿机/炮塔/防空塔抢钱权重（让 AI 先有前排兵再稳步升矿机和补防）。
 - [x] **解锁空军 & 导弹飞艇零碰撞集群**：彻底解除对 **导弹飞艇（`missileAirship`）** 的出兵锁，放宽轰炸机、重型拦截机与轻型炮艇的限制，发挥大规模空军无碰撞体积叠火优势。
-- [x] **兵力集中 & 侵略性提升**：中阶前排单位（等离子坦克、激光坦克、导弹坦克、重炮、机枪机甲、火炮机甲）取消残血撤退避免打成添油分散；收紧主力撤退线（地面 `< 35%`、空军 `< 38%`），扩大集火收敛范围至 `560~680`，并为重火力集火新增 `tacFocusEcoPush` 主动推经济节点。
+- [x] **兵力集中 & 侵略性提升**：中阶前排单位取消残血撤退避免打成添油分散；收紧主力撤退线（地面 `< 35%`、空军 `< 38%`），扩大集火收敛范围至 `560~680`，并为重火力集火新增 `tacFocusEcoPush` 主动推经济节点。
 - [x] **公平 A/B 对照测试器（`scripts/build-ab-bench.ps1`）**：一键生成独立对照包 `dist/rw-tactical-ai-ab-bench.rwmod`，剥离全局静态 `[ai]` 权重，并把全部动态战术逻辑与出兵锁严格限定到 **`teamId == 1`**（其他 AI 走 100% 纯原版逻辑），开局弹出 `[A/B Bench] Tactical AI ACTIVE on TeamId=1` 横幅确认。
+
+### v0.5 基地高密度工业区扩张 & 矿机升阶门槛修复
+- [x] **工程师自动密铺多厂工业区（`tac_ai_expand_density.template`）**：战斗工程师与机械师在空闲、安全且资金充裕时，主动在基地空地补建多座 **空军厂（`airFactory`）、T2 机械厂（`mechFactoryT2`）、修理湾（`repairBay`）、激光防御（`laserDefence`）与实验厂（`experimentalLandFactory`）**，打破原版单工厂排队产能瓶颈；全部由 `self.isControlledByAI()` 门控，A/B 对照包同样精准隔离到 `teamId == 1`。
+- [x] **提高机械厂静态上限**：正式版 `mechFactory` 提升至 `maxEachBase: 3`、`maxGlobal: 8`、`buildPriority: 0.16`，并新增 `mech_factory_t2.ini`（标签 `tac_prod_factory`）。
+- [x] **修复矿机高优升阶门槛过高问题**：针对 Hard AI 收入卡死在 `+$54` 的实测现象，将 T1→T2 门槛降至 `>= 1500`、T2→T3 降至 `>= 4200`、安全矿点 T3→超频降至 `>= 8500`。
 
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
@@ -46,8 +51,8 @@
 rw-tactical-ai-overhaul/
 ├── mod/                        # 实际供 Rusted Warfare 加载的 Mod 目录（与仓库元数据隔离）
 │   ├── mod-info.txt            # Mod 元信息
-│   ├── templates/              # 共享战术 AI 模板（7 个 .template）
-│   └── units/                  # 通过 copyFrom: CORE:... 继承并覆写原版单位（49 个 .ini）
+│   ├── templates/              # 共享战术 AI 模板（8 个 .template）
+│   └── units/                  # 通过 copyFrom: CORE:... 继承并覆写原版单位（50 个 .ini）
 │       ├── combat/             # 高价值主力、克制链、空军与海军微操
 │       ├── defense/            # 全系炮塔、防空炮、核/反核井
 │       ├── economy/            # 矿机（含加固 T3）、制造器、机甲工厂
