@@ -1,0 +1,10 @@
+[hiddenAction_tacFocusHeavyAir]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_air', withinRange=540, greaterThan=0)
+addActionCooldownTime: 6s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 6s
+addWaypoint_target_nearestUnit_tagged: tac_hv_air
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 540
+addWaypoint_target_mapMustBeReachable: false

@@ -1,0 +1,21 @@
+[hiddenAction_tacFocusShielded]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_shielded', withinRange=460, greaterThan=0)
+addActionCooldownTime: 7s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 7s
+addWaypoint_target_nearestUnit_tagged: tac_shielded
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 460
+addWaypoint_target_mapMustBeReachable: false
+
+[hiddenAction_tacFocusExperimentalFallback]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_shielded', withinRange=460, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_hv_experimental', withinRange=460, greaterThan=0)
+addActionCooldownTime: 7s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 7s
+addWaypoint_target_nearestUnit_tagged: tac_hv_experimental
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 460
+addWaypoint_target_mapMustBeReachable: false
