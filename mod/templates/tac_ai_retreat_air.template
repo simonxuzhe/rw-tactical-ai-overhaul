@@ -3,9 +3,9 @@ autoTriggerCheckRate: every8Frames
 autoTriggerCooldownTime: 1.5s
 
 [hiddenAction_tacRetreatStart]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.50
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.38
 debugMessage: [TAC-RETREAT-AIR] team=%{self.teamId()}
-addActionCooldownTime: 6s
+addActionCooldownTime: 8s
 temporarilyAddTags: tac_retreating
 clearAllWaypoints: true
 addWaypoint_type: move
@@ -37,7 +37,7 @@ addWaypoint_target_nearestUnit_maxRange: 5000
 addWaypoint_target_mapMustBeReachable: false
 
 [hiddenAction_tacRetreatKeepSafe]
-autoTrigger: if self.isControlledByAI() and self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.75 and not self.isMoving() and numberOfUnitsInEnemyTeam(withinRange=450, greaterThan=0)
+autoTrigger: if self.isControlledByAI() and self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.68 and not self.isMoving() and numberOfUnitsInEnemyTeam(withinRange=380, greaterThan=0)
 addActionCooldownTime: 5s
 addWaypoint_type: move
 addWaypoint_prepend: true
@@ -48,6 +48,6 @@ addWaypoint_target_nearestUnit_maxRange: 5000
 addWaypoint_target_mapMustBeReachable: false
 
 [hiddenAction_tacRetreatDone]
-autoTrigger: if self.tags(includes='tac_retreating') and (self.hp >= self.maxHp * 0.85 or not self.isControlledByAI())
+autoTrigger: if self.tags(includes='tac_retreating') and (self.hp >= self.maxHp * 0.80 or not self.isControlledByAI())
 debugMessage: [TAC-RETREAT-DONE] team=%{self.teamId()}
 temporarilyRemoveTags: tac_retreating

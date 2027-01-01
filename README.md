@@ -2,46 +2,43 @@
 
 面向 *Rusted Warfare*（v1.15+）的战术级 AI 增强 Mod。
 
-本项目采用 **官方 INI 配置与逻辑触发器**（路线 A），基于原版 `.ini` 精确数值计算与社区主流 Meta，通过行为微操、经济 ROI 优化、动态克制出兵与精准集火增强 AI 的实战压迫感。**零属性/资源作弊**——不改动任何原版单位的血量、价格、伤害、射速、移速、建造速度或产能。
+本项目采用 **官方 INI 配置与逻辑触发器**（路线 A），基于原版 `.ini` 精确数值计算、社区主流 Meta 与实机观战反馈，通过行为微操、经济 ROI 优化、动态克制出兵与精准集火增强 AI 的实战压迫感。**零属性/资源作弊**——不改动任何原版单位的血量、价格、伤害、射速、移速、建造速度或产能。
 
 ## 已实现模块
 
 ### v0.1 核心战术框架
-- [x] **残血撤退与机动维修拉扯**：地面单位 <45% HP、空军 <50% HP 打标 `tac_retreating` 脱离战场，依次寻找己方机动维修 → 防御阵地 → 基地核心避险，恢复至 85% 后重返战斗；工程师主动响应抢修附近残血队友。
-- [x] **高威胁目标集火 & 反核防御**：重火力优先集火实验单位/重炮；轰炸机优先斩首敌方核弹井与经济建筑；反核井在敌方有核弹时提高备弹上限并紧急补弹（AI 自身核弹井保持原版保守参数）。
+- [x] **残血撤退与机动维修拉扯**：高价值单位低血量打标 `tac_retreating` 脱离战场，依次寻找机动维修 → 防御阵地 → 基地核心避险，恢复后重返战斗；工程师主动响应抢修残血队友。
+- [x] **高威胁目标集火 & 反核防御**：重火力集火实验单位/重炮；轰炸机斩首敌方核弹井与经济建筑；反核井在敌方有核弹时提高备弹上限并紧急补弹（AI 自身核弹井保持保守参数）。
 
 ### v0.2 动态克制出兵 & 精准点名
 - [x] **破盾 / 防空 / 攻城精准点名**：新增 `tac_ai_focus_antishield`、`tac_ai_focus_antiair`、`tac_ai_focus_siege` 模板，让猛犸/特斯拉机甲专打护盾、防空力量专打重空军、火炮优先拆炮塔防线。
-- [x] **动态出兵锁与显示名补齐**：基于 `builtFrom_*_isLocked` 与 `self.isControlledByAI()` 按战况切换克制兵种；补齐全部覆写单位的 `displayLocaleKey`；新增 MuMu ADB 打包推送与探测脚本。
+- [x] **动态出兵锁与显示名补齐**：基于 `builtFrom_*_isLocked` 与 `self.isControlledByAI()` 按战况切换克制兵种；补齐全部 49 个覆写单位的 `displayLocaleKey`；新增 MuMu ADB 打包推送与探测脚本。
 
 ### v0.3 数据驱动经济与单位 ROI 大修
-- [x] **狠压前期废铁制造器（Fabricator）**：原版 `fabricatorT1` 每 +1 产能成本高达 `1,100 $/cr`（733s 回本且带友伤自爆），现压至 `buildPriority: 0.005`（`noneInBase/Global: 0`、`maxGlobal: 3`）；一旦存在 T1 制造器且经济允许则优先升 T2（增量 `880 $/cr`），T2→T3 降至 `0.25`；同步强化 T1/T2 矿机（`87.5 / 350 $/cr`）建造与升级权重。
-- [x] **修复 AA 光束炮艇加力停火 Bug**：原版加力状态会因 `energyUsage: 99` 完全停火，现改为**仅在 `tac_retreating` 残血逃跑时**才允许开启 `afterBurn`。
-- [x] **解除对 S 级 `plasmaTank` 的误锁，纳入 `mechGun` / `mechMissile`**：不再因对手有护盾就禁用自家最强 T2 正面主力；仅当对手成群出现闪电破盾单位（`tac_anti_shield > 3`）时才控量。纳入 `mechGun`（76.7 DPS/1k）与 `mechMissile`（59 DPS/1k AOE 防空）。
-- [x] **封杀低 ROI 陷阱单位（仅对 AI 生效）**：资金 `< 25,000` 时锁定 `missileAirship`（3.7 DPS/1k）与 `mechLaser`（8.0 DPS/1k）；敌方防空塔 `> 3` 时停止送轰炸机；`turret_t2_gun → T3`（增量仅 4.8 DPS/1k）与 `turret_t1_artillery → T2` 改为富裕（`>= 18,000`）后再升。
-- [x] **防空升级路线纠偏**：`turret_aa_t1` 优先升黄金甜点 **T2（57.1 DPS/1k, r=320）→ T3（342.9 DPS, r=400）**，敌方出现重空军时禁用盲目升 `Flak`（13 DPS/1k, r=200）。
+- [x] **狠压前期废铁制造器（Fabricator）**：压至 `buildPriority: 0.005`（`noneInBase/Global: 0`、`maxGlobal: 3`），已造 T1 且富裕时优先升 T2 止损。
+- [x] **修复 AA 光束炮艇加力停火 Bug**：改为**仅在 `tac_retreating` 残血逃跑时**开启 `afterBurn`。
+- [x] **扶正 S 级主力 & 封杀低 ROI 陷阱**：解除对 `plasmaTank` 的误锁，纳入 `mechGun`（76.7 DPS/1k）与 `mechMissile`（59 DPS/1k AOE 防空）；资金 `< 25,000` 时锁定 `mechLaser`（8.0 DPS/1k）；`turret_aa_t1` 优先升 T2 → T3 而非盲升 Flak；`turret_t2_gun → T3` 与 `turret_t1_artillery → T2` 延后至 `credits >= 18,000`。
+
+### v0.4 进攻节奏、空军集群解锁 & A/B 对照测试器
+- [x] **解决开局不出兵/防速推**：下调前期矿机/炮塔/防空塔抢钱权重（让 AI 先有前排兵再稳步升矿机和补防）。
+- [x] **解锁空军 & 导弹飞艇零碰撞集群**：彻底解除对 **导弹飞艇（`missileAirship`）** 的出兵锁，放宽轰炸机、重型拦截机与轻型炮艇的限制，发挥大规模空军无碰撞体积叠火优势。
+- [x] **兵力集中 & 侵略性提升**：中阶前排单位（等离子坦克、激光坦克、导弹坦克、重炮、机枪机甲、火炮机甲）取消残血撤退避免打成添油分散；收紧主力撤退线（地面 `< 35%`、空军 `< 38%`），扩大集火收敛范围至 `560~680`，并为重火力集火新增 `tacFocusEcoPush` 主动推经济节点。
+- [x] **公平 A/B 对照测试器（`scripts/build-ab-bench.ps1`）**：一键生成独立对照包 `dist/rw-tactical-ai-ab-bench.rwmod`，剥离全局静态 `[ai]` 权重，并把全部动态战术逻辑与出兵锁严格限定到 **`teamId == 1`**（其他 AI 走 100% 纯原版逻辑），开局弹出 `[A/B Bench] Tactical AI ACTIVE on TeamId=1` 横幅确认。
 
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
-## 标签体系（Tag Taxonomy）
+## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试
 
-| 标签 | 含义 |
-| --- | --- |
-| `tac_repair_mobile` | 己方机动维修单位（战斗工程师、机甲工程师、实验蜘蛛） |
-| `tac_defense_anchor` | 己方防御节点（全系炮塔、防空炮系、反核井） |
-| `tac_base_anchor` | 己方基地/经济/生产节点（矿机、制造器、机甲工厂、核/反核井） |
-| `tac_retreating` | 动态状态标签：AI 单位正在残血撤退维修 |
-| `tac_hv_experimental` | 高威胁实验/主力单位 |
-| `tac_hv_artillery` | 高威胁远程攻城单位（含炮兵塔） |
-| `tac_hv_nuke` | 战略核弹发射井 |
-| `tac_hv_eco` | 高价值经济建筑（T2/T3/加固矿机与各级制造器） |
-| `tac_hv_air` | 高威胁空军单位（轰炸机、防空光束炮艇、导弹飞艇、火蜂） |
-| `tac_shielded` | 带护盾单位（等离子/导弹坦克、重机枪/重导弹/碉堡机甲、重型拦截机、防空战舰、高射炮、加固 T3 矿机） |
-| `tac_anti_shield` | 破盾闪电主力（猛犸坦克、特斯拉机甲） |
-| `tac_anti_air_unit` | 机动防空单位（防空光束炮艇、重型拦截机、防空战舰、导弹坦克、重导弹机甲、防空机甲） |
-| `tac_aa_turret` | 静态防空炮塔（T1/T2/T3 防空炮） |
-| `tac_turret_line` | 静态防御炮塔防线 |
-| `tac_core_t1` | 高性价比 T1 核心地面主力（基础机甲） |
+1. **生成并推送对照包**（默认锁定 `teamId = 1`，对应房间**第 2 个玩家槽位**）：
+   ```powershell
+   .\scripts\build-ab-bench.ps1 -TacticalTeamId 1 -PushToMuMu
+   ```
+2. **在游戏 Mods 菜单切换**：禁用主 Mod `Tactical AI Overhaul`，改为启用 **`Tactical AI Overhaul [A/B Bench - Team1 vs Vanilla]`** 并保存（两者不要同时开）。
+3. **开对称地图观战**（如 `Two_cold_sides` / `Small_Island` / `Crossing`）：
+   - 槽位 1（`teamId=0`，Team A）：Player（观战或挂机）
+   - 槽位 2（`teamId=1`，Team A）：**AI - Medium（战术 AI）**
+   - 槽位 3（`teamId=2`，Team B）：**AI - Medium（纯原版 AI）**
+   开局屏幕弹出 `[A/B Bench] Tactical AI ACTIVE on TeamId=1 (Other AI = Pure Vanilla)` 即表示隔离生效！
 
 ## 目录结构
 
@@ -56,29 +53,13 @@ rw-tactical-ai-overhaul/
 │       ├── economy/            # 矿机（含加固 T3）、制造器、机甲工厂
 │       └── support/            # 机动维修工程单位
 ├── scripts/
-│   ├── pack-and-push-mumu.ps1  # 打包 .rwmod 并推送到 MuMu 下载目录与游戏 Mod 目录
+│   ├── pack-and-push-mumu.ps1  # 打包正式版 .rwmod 并推送到 MuMu 下载目录与游戏 Mod 目录
+│   ├── build-ab-bench.ps1      # 生成公平 A/B 对照测试包（指定 teamId 启用战术 AI）
 │   └── mumu-ai-probe.ps1       # MuMu 自动化日志采样脚本
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
-
-## 安装与本地测试
-
-### 普通玩家安装
-
-将本仓库中的 `mod/` 目录内容复制到 `<Rusted Warfare>/mods/units/rw-tactical-ai-overhaul/`（或将打包的 `.rwmod` 放入 `mods/units/` / 安卓端导入），启动游戏在 `Mods` 菜单勾选 **Tactical AI Overhaul** 即可。
-
-### 开发者热加载
-
-- **PC Steam（NTFS 联接）**：
-  ```powershell
-  cmd /c mklink /J "D:\steam\steamapps\common\Rusted Warfare\mods\units\rw-tactical-ai-overhaul" "f:\Projects\rw-tactical-ai-overhaul\mod"
-  ```
-- **MuMu 安卓模拟器（ADB 自动打包推送）**：
-  ```powershell
-  .\scripts\pack-and-push-mumu.ps1
-  ```
 
 ## 开源协议与免责声明
 
