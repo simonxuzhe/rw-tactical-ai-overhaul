@@ -204,6 +204,23 @@ def _apply_params(dst_dir: Path, params: dict[str, int | float]) -> None:
     )
     fs.write_text(t, encoding="utf-8")
 
+    # 5. Late-game sweep & finish template
+    sw = dst_dir / "templates" / "tac_ai_finish_sweep.template"
+    t = sw.read_text(encoding="utf-8")
+    t = _replace_once(
+        t,
+        r"(numberOfUnitsInEnemyTeam\(lessThan=)\d+(\))",
+        rf"\g<1>{p['sweep_enemy_low']}\g<2>",
+        "sweep.sweep_enemy_low",
+    )
+    t = _replace_once(
+        t,
+        r"(numberOfUnitsInTeam\(withTag='tac_combat',\s*greaterThan=)\d+(\))",
+        rf"\g<1>{p['sweep_min_army']}\g<2>",
+        "sweep.sweep_min_army",
+    )
+    sw.write_text(t, encoding="utf-8")
+
 
 def _apply_ab_isolation(dst_dir: Path, tactical_team_id: int) -> None:
     mod_info = (

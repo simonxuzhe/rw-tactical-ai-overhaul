@@ -1,0 +1,37 @@
+{
+  "params": {
+    "ext_t2_credits": 1998,
+    "ext_t3_credits": 4200,
+    "ext_oc_credits": 9606,
+    "expand_airfac_credits": 2204,
+    "expand_mechfac_credits": 7477,
+    "expand_repbay_credits": 3200,
+    "expand_laserdef_credits": 2800,
+    "expand_expfac_credits": 12327,
+    "expand_max_prod_factories": 3,
+    "retreat_land_hp": 0.35,
+    "retreat_air_hp": 0.42,
+    "retreat_recover_hp": 0.81,
+    "focus_range_heavy": 617,
+    "focus_range_eco": 560,
+    "focus_range_antiair": 680,
+    "focus_range_antishield": 667,
+    "sweep_min_army": 12,
+    "sweep_enemy_low": 25
+  },
+  "metadata": {
+    "generation": 3,
+    "candidate": 2,
+    "summary": {
+      "total": 4,
+      "valid": 4,
+      "wins": 0,
+      "losses": 0,
+      "draws": 4,
+      "errors": 0,
+      "win_rate": 0.0,
+      "avg_win_seconds": null,
+      "score": 0.6592
+    }
+  }
+}

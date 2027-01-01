@@ -41,6 +41,9 @@ PARAM_SPECS: list[ParamSpec] = [
     ParamSpec("focus_range_eco", "int", 560, 400, 900, 70),
     ParamSpec("focus_range_antiair", "int", 680, 420, 900, 70),
     ParamSpec("focus_range_antishield", "int", 600, 400, 900, 70),
+    # Late-game sweep & finish triggers (tac_ai_finish_sweep.template)
+    ParamSpec("sweep_min_army", "int", 10, 4, 24, 3.0),
+    ParamSpec("sweep_enemy_low", "int", 25, 10, 45, 5.0),
 ]
 
 SPEC_BY_NAME: dict[str, ParamSpec] = {s.name: s for s in PARAM_SPECS}

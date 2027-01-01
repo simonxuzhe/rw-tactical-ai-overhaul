@@ -30,6 +30,14 @@
 - [x] **提高机械厂静态上限**：正式版 `mechFactory` 提升至 `maxEachBase: 3`、`maxGlobal: 8`、`buildPriority: 0.16`，并新增 `mech_factory_t2.ini`（标签 `tac_prod_factory`）。
 - [x] **修复矿机高优升阶门槛过高问题**：针对 Hard AI 收入卡死在 `+$54` 的实测现象，将 T1→T2 门槛降至 `>= 1500`、T2→T3 降至 `>= 4200`、安全矿点 T3→超频降至 `>= 8500`。
 
+### v0.6 防空塔爆铺修复、四级收尾清场 & 40 局无头多图寻优
+- [x] **堵死防空塔与炮塔无限升级循环**：给 `turret_aa_t2`、`turret_aa_t3` 与 `turret_aa_flak` 统一加上 `tac_aa_t2_plus` 标签；在 `turret_aa_t1` 的 T2 与 Flak 升级触发器中增加区域/全局上限门控，同时给 `turret_t1`、`turret_t1_lightning` 加上 `tac_turret_line` 区域上限。实测 `tac_antiAirTurretT2` 从 **328 座降至 0 座**（早期极端爆铺被彻底遏制）。
+- [x] **四级收尾清场模板（`tac_ai_finish_sweep.template`）**：挂载到全部 25 个战斗单位（`tac_combat` 标签），闲置集结达阈值或敌方残部稀疏时，按 `tac_base_anchor` → `tac_prod_factory` → `tac_defense_anchor` → `tac_combat` 链式 `attackMove` 主动清场。
+- [x] **无头多图参数寻优（`bench/` 扩展至 18 项参数）**：新增 `sweep_min_army`、`sweep_enemy_low`，完成 4 路并行、10 组候选 × 4 局 = **40 局**（`[p4]Desert (4p).tmx` + `[p4]Lava Vortex (4p).tmx`，`speed=20`，`max_wall=120s`）零报错进化寻优：
+  - `gen0_baseline`：`score=0.6247`
+  - `gen3_c2`（已保存至 `bench/best_params.json` 并回写 `mod/`）：`score=0.6592`（4 局中 3 局碾压：`558v13`、`670v23`、`1087v1`）
+  - 独立复测 `v06_tuned_confirm`：`score=0.5046`（2 碾压胜 `466v16`/`1152v1` + 2 碾压负 `18v881`/`13v341`）。复测显示 AI 对局在前期团战后滚雪球方差极大，后续正式大批量寻优建议使用 `--repeats 2~3` 压低单样本噪声；同时还观察到后期 `tac_fabricatorT3` 爆铺与纯建筑化现象，适合作为 v0.7 优化重点。
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试

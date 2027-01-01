@@ -1,0 +1,44 @@
+[core]
+autoTriggerCheckRate: every8Frames
+
+[hiddenAction_tacFinishSweep]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and not self.isMoving() and not self.isAttacking() and (numberOfUnitsInEnemyTeam(lessThan=25) or numberOfUnitsInTeam(withTag='tac_combat', greaterThan=12))
+debugMessage: [TAC-SWEEP] team=%{self.teamId()}
+addActionCooldownTime: 18s
+addWaypoint_type: attackMove
+addWaypoint_prepend: false
+addWaypoint_maxTime: 24s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 6000
+addWaypoint_target_mapMustBeReachable: false
+addWaypoint_triggerActionIfFailed: tacFinishSweepFactory
+
+[hiddenAction_tacFinishSweepFactory]
+addWaypoint_type: attackMove
+addWaypoint_prepend: false
+addWaypoint_maxTime: 24s
+addWaypoint_target_nearestUnit_tagged: tac_prod_factory
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 6000
+addWaypoint_target_mapMustBeReachable: false
+addWaypoint_triggerActionIfFailed: tacFinishSweepDefense
+
+[hiddenAction_tacFinishSweepDefense]
+addWaypoint_type: attackMove
+addWaypoint_prepend: false
+addWaypoint_maxTime: 24s
+addWaypoint_target_nearestUnit_tagged: tac_defense_anchor
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 6000
+addWaypoint_target_mapMustBeReachable: false
+addWaypoint_triggerActionIfFailed: tacFinishSweepCombat
+
+[hiddenAction_tacFinishSweepCombat]
+addWaypoint_type: attackMove
+addWaypoint_prepend: false
+addWaypoint_maxTime: 24s
+addWaypoint_target_nearestUnit_tagged: tac_combat
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 6000
+addWaypoint_target_mapMustBeReachable: false
