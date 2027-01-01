@@ -1,0 +1,24 @@
+[core]
+autoTriggerCheckRate: every8Frames
+
+[hiddenAction_tacAirSnipeEco]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInTeam(withTag='tac_hv_air', greaterThan=3)
+debugMessage: [TAC-AIR-SNIPE] team=%{self.teamId()}
+addActionCooldownTime: 14s
+addWaypoint_type: attackMove
+addWaypoint_prepend: false
+addWaypoint_maxTime: 20s
+addWaypoint_target_nearestUnit_tagged: tac_hv_eco
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 5000
+addWaypoint_target_mapMustBeReachable: false
+addWaypoint_triggerActionIfFailed: tacAirSnipeBase
+
+[hiddenAction_tacAirSnipeBase]
+addWaypoint_type: attackMove
+addWaypoint_prepend: false
+addWaypoint_maxTime: 20s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 5000
+addWaypoint_target_mapMustBeReachable: false

@@ -38,6 +38,18 @@
   - `gen3_c2`（已保存至 `bench/best_params.json` 并回写 `mod/`）：`score=0.6592`（4 局中 3 局碾压：`558v13`、`670v23`、`1087v1`）
   - 独立复测 `v06_tuned_confirm`：`score=0.5046`（2 碾压胜 `466v16`/`1152v1` + 2 碾压负 `18v881`/`13v341`）。复测显示 AI 对局在前期团战后滚雪球方差极大，后续正式大批量寻优建议使用 `--repeats 2~3` 压低单样本噪声；同时还观察到后期 `tac_fabricatorT3` 爆铺与纯建筑化现象，适合作为 v0.7 优化重点。
 
+### v0.7 抗不可能 AI：制造器/T3 防空硬上限 & 空军矿机斩首
+- [x] **制造器与 T3 防空硬上限**：
+  - `fabricatorT1→T2`（`tac_fab_t2_plus > 3` 禁用）、`fabricatorT2→T3`（`tac_fab_t3 > 3` 禁用）。
+  - `turret_aa_t2→T3`（`action_1_ai_isDisabled` 在 `tac_aa_t3 > 6` 时禁用）；同步升级 `bench/render_mod.py` 与 `scripts/build-ab-bench.ps1` 支持 `action_\d+_ai_is(HighPriority|Disabled)` 的 `teamId()` 精准隔离。
+- [x] **空军矿机斩首模板（`tac_ai_air_snipe.template`）**：挂载到 `missile_airship`、`bomber`、`light_gunship`；`tac_hv_air > 3` 成型后主动 `attackMove` 优先斩首敌方 `tac_hv_eco` → `tac_base_anchor`。
+- [x] **原版 `AI - Impossible`（3.75× 收入倍率）同场对照（4 路并行，2 图 × 互换阵营，零报错）**：
+  | 版本 | 地图汇总评分 (`score`) | 关键对局比分 | T3 防空 / Flak / T3 制造器数量（Tactical 胜方） |
+  | --- | --- | --- | --- |
+  | v0.6 | `0.5263` | 2 优势（`1191v3`、`793v7`）+ 2 劣势（`10v844`、`171v1154`） | 未限高（T3 防空高达 `198`、Flak `191`、T3 制造器 `157`） |
+  | **v0.7** | **`0.6126`（+0.0863）** | **3 优势（`1216v8`、`625v390`、`779v1`）+ 1 劣势（`15v885`）** | **大幅压制**：T3 防空 `8~9`、Flak `1~9`、T3 制造器 `4~14`（同场原版 Impossible 仍造 `145` T3 防空 / `151` Flak / `46` T3 制造器） |
+- **平台限制与下一步**：PC 无头 RPC 目前仅支持房间全局难度设置，尚无法通过 RPC 单独把两槽位设为 `Medium (1.0x)` vs `Impossible (3.75x)`（实测强改 `.rwsave` 并重载会被默认难度覆盖且暂停），因此 `普通 Tactical AI vs 不可能 Vanilla AI` 需在游戏内联机/沙盒房间配合 `scripts/build-ab-bench.ps1` 手动设为槽位 2 `Medium` vs 槽位 3 `Impossible` 实测；另外存档显示大后期原版 Java AI 仍会跳过 T1 直接建造 `fabricatorT2`（达 `136~157` 座），适合作为 v0.8 通过 `builtFrom_*_isLocked` 彻底封顶的目标。
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试

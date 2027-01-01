@@ -59,7 +59,7 @@ foreach ($f in $stageFiles) {
             $line = $line.Replace('self.isControlledByAI()', "(self.isControlledByAI() and self.teamId() == $TacticalTeamId)")
         }
 
-        if ($line -match '^(ai_isHighPriority|ai_isDisabled):\s*if\s+(.+)$' -and -not $line.Contains('self.teamId()')) {
+        if ($line -match '^((?:action_\d+_)?(?:ai_isHighPriority|ai_isDisabled)):\s*if\s+(.+)$' -and -not $line.Contains('self.teamId()')) {
             $k = $Matches[1]
             $expr = $Matches[2].Trim()
             $line = "${k}: if self.teamId() == $TacticalTeamId and ($expr)"

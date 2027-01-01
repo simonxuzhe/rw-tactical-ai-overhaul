@@ -10,7 +10,7 @@ from typing import Any
 from .params import clamp_params
 
 _WITHIN_RANGE_RE = re.compile(r"withinRange\s*=\s*(\d+)")
-_AI_FLAG_RE = re.compile(r"^(ai_isHighPriority|ai_isDisabled):\s*if\s+(.+)$")
+_AI_FLAG_RE = re.compile(r"^((?:action_\d+_)?(?:ai_isHighPriority|ai_isDisabled)):\s*if\s+(.+)$")
 _SECTION_RE = re.compile(r"^\[([^\]]+)\]$")
 
 
