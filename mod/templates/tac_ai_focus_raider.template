@@ -1,5 +1,6 @@
 [hiddenAction_tacSnipeNuke]
 autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_nuke', withinRange=950, greaterThan=0)
+debugMessage: [TAC-SNIPE-NUKE] team=%{self.teamId()}
 addActionCooldownTime: 8s
 addWaypoint_type: attack
 addWaypoint_prepend: true
@@ -11,6 +12,7 @@ addWaypoint_target_mapMustBeReachable: false
 
 [hiddenAction_tacSnipeEco]
 autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_nuke', withinRange=950, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_hv_eco', withinRange=750, greaterThan=0)
+debugMessage: [TAC-SNIPE-ECO] team=%{self.teamId()}
 addActionCooldownTime: 9s
 addWaypoint_type: attack
 addWaypoint_prepend: true
