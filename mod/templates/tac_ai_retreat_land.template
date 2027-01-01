@@ -1,0 +1,51 @@
+[core]
+autoTriggerCheckRate: every8Frames
+autoTriggerCooldownTime: 1.5s
+
+[hiddenAction_tacRetreatStart]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.45
+addActionCooldownTime: 6s
+temporarilyAddTags: tac_retreating
+clearAllWaypoints: true
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 14s
+addWaypoint_target_nearestUnit_tagged: tac_repair_mobile
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 1800
+addWaypoint_target_mapMustBeReachable: true
+addWaypoint_triggerActionIfFailed: tacRetreatToDefense
+
+[hiddenAction_tacRetreatToDefense]
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 14s
+addWaypoint_target_nearestUnit_tagged: tac_defense_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 2500
+addWaypoint_target_mapMustBeReachable: true
+addWaypoint_triggerActionIfFailed: tacRetreatToBase
+
+[hiddenAction_tacRetreatToBase]
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 14s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 4000
+addWaypoint_target_mapMustBeReachable: true
+
+[hiddenAction_tacRetreatKeepSafe]
+autoTrigger: if self.isControlledByAI() and self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.75 and not self.isMoving() and numberOfUnitsInEnemyTeam(withinRange=360, greaterThan=0)
+addActionCooldownTime: 5s
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 10s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 4000
+addWaypoint_target_mapMustBeReachable: true
+
+[hiddenAction_tacRetreatDone]
+autoTrigger: if self.tags(includes='tac_retreating') and (self.hp >= self.maxHp * 0.85 or not self.isControlledByAI())
+temporarilyRemoveTags: tac_retreating
