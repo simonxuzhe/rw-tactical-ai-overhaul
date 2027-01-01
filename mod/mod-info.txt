@@ -1,0 +1,5 @@
+[mod]
+title: Tactical AI Overhaul
+description: Tactical AI enhancement mod for Rusted Warfare. Focuses on smarter micro, build/upgrade pacing, target prioritization, and anti-air/anti-nuke defense instead of raw stat cheats.
+minVersion: v1.15
+tags: ai, gameplay, overhaul
