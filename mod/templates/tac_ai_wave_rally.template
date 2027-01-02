@@ -1,0 +1,24 @@
+[core]
+autoTriggerCheckRate: every8Frames
+
+[hiddenAction_tacWaveRegroup]
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withinRange=620, lessThan=1) and numberOfUnitsInEnemyTeam(greaterThan=15) and numberOfUnitsInTeam(withTag='tac_combat', greaterThan=3) and numberOfUnitsInTeam(withTag='tac_combat', withinRange=420, lessThan=6)
+debugMessage: [TAC-WAVE-RALLY] team=%{self.teamId()}
+addActionCooldownTime: 10s
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 12s
+addWaypoint_target_nearestUnit_tagged: tac_defense_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 2500
+addWaypoint_target_mapMustBeReachable: false
+addWaypoint_triggerActionIfFailed: tacWaveRegroupBase
+
+[hiddenAction_tacWaveRegroupBase]
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 12s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 3500
+addWaypoint_target_mapMustBeReachable: false

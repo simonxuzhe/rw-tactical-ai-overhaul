@@ -221,6 +221,17 @@ def _apply_params(dst_dir: Path, params: dict[str, int | float]) -> None:
     )
     sw.write_text(t, encoding="utf-8")
 
+    # 6. Wave-rally deathball template
+    wr = dst_dir / "templates" / "tac_ai_wave_rally.template"
+    t = wr.read_text(encoding="utf-8")
+    t = _replace_once(
+        t,
+        r"(numberOfUnitsInTeam\(withTag='tac_combat',\s*withinRange=420,\s*lessThan=)\d+(\))",
+        rf"\g<1>{p['rally_cluster_min']}\g<2>",
+        "rally.rally_cluster_min",
+    )
+    wr.write_text(t, encoding="utf-8")
+
 
 def _apply_ab_isolation(dst_dir: Path, tactical_team_id: int) -> None:
     mod_info = (

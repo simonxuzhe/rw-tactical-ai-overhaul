@@ -1,5 +1,5 @@
 [hiddenAction_tacFocusHeavyAir]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_air', withinRange=680, greaterThan=0)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withTag='tac_hv_air', withinRange=702, greaterThan=0)
 debugMessage: [TAC-FOCUS-AIR] team=%{self.teamId()}
 addActionCooldownTime: 6s
 addWaypoint_type: attack
@@ -7,5 +7,5 @@ addWaypoint_prepend: true
 addWaypoint_maxTime: 6s
 addWaypoint_target_nearestUnit_tagged: tac_hv_air
 addWaypoint_target_nearestUnit_team: enemy
-addWaypoint_target_nearestUnit_maxRange: 680
+addWaypoint_target_nearestUnit_maxRange: 702
 addWaypoint_target_mapMustBeReachable: false

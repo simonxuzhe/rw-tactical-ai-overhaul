@@ -62,6 +62,19 @@
   | `3.75× vs 3.75×`（同倍率对比） | v0.7 | **`0.6126`** | 3 优势 / 1 劣势，明显优于原版 `AI - Impossible` |
 - **为什么纯 INI 在 `1.0×` 下目前还打不过 `2.1× / 3.75×`**：*Rusted Warfare* 路线 A 无法接管底层 Java AI 的生产队列分配、编队协同与拉扯寻路，仅靠微操触发器和矿机/防御权重很难在 120s 内抹平 2.1×~3.75× 的硬产能差距。**下一步 v0.9 破局路线**：（1）在 `builtFrom_*_isLocked` 层面彻底封死直造 `fabricatorT1`/`T2` 与低性价比地面兵种；（2）为 `landFactory` 写出更激进的前期速推/防速推兵种切换；（3）探索**路线 B**（或玩家级微操/编队策略，先验证 `1.0× vs 1.25×`、`1.0× vs 1.5×` 的真实击穿线再逐级爬升）。
 
+### v0.9 根治制造器直造爆铺、低 ROI 散兵封锁 & 强制集结一波流
+- [x] **彻底堵死废铁制造器爆铺**：修复 `fabricator_t1.ini` 的 `ai_isHighPriority` 覆盖 `ai_isDisabled` 漏洞（追加 `tac_fab_t2_plus < 2`）；在 `combat_engineer.ini` 的 `[canBuild_7]` 增加 `isLocked` 锁死已有 2 座 T2+ 制造器时的直造行为。实测 `tac_fabricatorT2` 从 **`136~157` 座骤降至 `1~2` 座**，`tac_fabricatorT3` 压至 `2~4` 座。
+- [x] **低 ROI 散兵封锁（零属性改动）**：新增 `scout.ini`、`helicopter.ini`、`interceptor.ini`（补齐 `helicopter_blades.png` 等全部 `CORE:` 贴图），将前期后产能引导至主力与导弹飞艇集群。
+- [x] **强制集结一波流（`tac_ai_wave_rally.template`）**：挂载到 18 个核心进攻单位，避免散兵添油送人头；`bench/` 扩展至 **19 项可调参数**（新增 `rally_cluster_min`）。
+- [x] **精确 `1.0×` 击穿曲线（4 路并行，`Desert` + `Lava Vortex`，`speed=20`，`max_wall=120s`，零报错）**：
+  | 对照场景 | 综合评分 (`score`) | 关键战绩与说明 |
+  | --- | --- | --- |
+  | `1.0× vs 1.00×` | **`0.5530`** | `Lava Vortex 394v73`、`Desert 342v15`、`248v268`、`18v333` |
+  | `1.0× vs 1.25×`（单轮初测） | **`0.5541`** | `Lava Vortex 642v27`、`Desert 340v9`、`222v326`、`6v395` |
+  | `1.0× vs 1.25×`（2 代 28 局寻优） | `0.3594 →` **`0.4894`** | `gen2_c0`（已回写 `mod/`）在 `Desert` **2/2 横扫 `1.25×`**（`286v23`、`299v10`，均 `ext=6v0`）；但 20 矿大后期图 `Lava Vortex` 仍被 1.25× 复利压制 |
+  | `1.0× vs 1.50×`（Hard 等效） | `0.2120` | 0/4，明确跌落点在 **`1.25× ~ 1.50×`** 之间 |
+- **关键寻优发现（`gen2_c0`）**：`ext_t2_credits: 1400→2292`（先出兵防速推再升 T2）、`ext_t3_credits: 4000→3542`、`ext_oc_credits: 8000→7277`（一旦站稳加速 T3/超频）、`expand_max_prod_factories: 3→4`、`retreat_air_hp: 0.42→0.49`、`focus_range_heavy: 617→691`、`sweep_min_army: 12→10`。
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试

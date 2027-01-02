@@ -48,6 +48,6 @@ addWaypoint_target_nearestUnit_maxRange: 4000
 addWaypoint_target_mapMustBeReachable: true
 
 [hiddenAction_tacRetreatDone]
-autoTrigger: if self.tags(includes='tac_retreating') and (self.hp >= self.maxHp * 0.81 or not self.isControlledByAI())
+autoTrigger: if self.tags(includes='tac_retreating') and (self.hp >= self.maxHp * 0.83 or not self.isControlledByAI())
 debugMessage: [TAC-RETREAT-DONE] team=%{self.teamId()}
 temporarilyRemoveTags: tac_retreating

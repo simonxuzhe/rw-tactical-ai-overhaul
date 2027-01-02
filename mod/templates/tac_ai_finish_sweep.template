@@ -2,7 +2,7 @@
 autoTriggerCheckRate: every8Frames
 
 [hiddenAction_tacFinishSweep]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and not self.isMoving() and not self.isAttacking() and (numberOfUnitsInEnemyTeam(lessThan=25) or numberOfUnitsInTeam(withTag='tac_combat', greaterThan=12))
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and not self.isMoving() and not self.isAttacking() and (numberOfUnitsInEnemyTeam(lessThan=27) or numberOfUnitsInTeam(withTag='tac_combat', greaterThan=10))
 debugMessage: [TAC-SWEEP] team=%{self.teamId()}
 addActionCooldownTime: 18s
 addWaypoint_type: attackMove
