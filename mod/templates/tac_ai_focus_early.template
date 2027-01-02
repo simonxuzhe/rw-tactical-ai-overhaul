@@ -1,0 +1,26 @@
+[core]
+autoTriggerCheckRate: every8Frames
+
+[hiddenAction_tacEarlyFocusArty]
+autoTrigger: if self.isControlledByAI() and self.completed and numberOfUnitsInEnemyTeam(withTag='tac_hv_artillery', withinRange=460, greaterThan=0)
+debugMessage: [TAC-EARLY-ARTY] team=%{self.teamId()}
+addActionCooldownTime: 6s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 6s
+addWaypoint_target_nearestUnit_tagged: tac_hv_artillery
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 460
+addWaypoint_target_mapMustBeReachable: false
+
+[hiddenAction_tacEarlyFocusEco]
+autoTrigger: if self.isControlledByAI() and self.completed and numberOfUnitsInEnemyTeam(withTag='tac_hv_artillery', withinRange=460, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_base_anchor', withinRange=480, greaterThan=0)
+debugMessage: [TAC-EARLY-ECO] team=%{self.teamId()}
+addActionCooldownTime: 7s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 7s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 480
+addWaypoint_target_mapMustBeReachable: false

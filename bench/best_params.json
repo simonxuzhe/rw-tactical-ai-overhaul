@@ -1,39 +1,39 @@
 {
   "params": {
-    "ext_t2_credits": 2269,
+    "ext_t2_credits": 1472,
     "ext_t3_credits": 3571,
-    "ext_oc_credits": 7277,
-    "expand_airfac_credits": 1699,
-    "expand_mechfac_credits": 7477,
+    "ext_oc_credits": 7913,
+    "expand_airfac_credits": 1200,
+    "expand_mechfac_credits": 7630,
     "expand_repbay_credits": 2443,
     "expand_laserdef_credits": 2353,
-    "expand_expfac_credits": 11512,
-    "expand_max_prod_factories": 3,
-    "retreat_land_hp": 0.5,
-    "retreat_air_hp": 0.44,
-    "retreat_recover_hp": 0.83,
+    "expand_expfac_credits": 11975,
+    "expand_max_prod_factories": 4,
+    "retreat_land_hp": 0.38,
+    "retreat_air_hp": 0.48,
+    "retreat_recover_hp": 0.86,
     "focus_range_heavy": 691,
-    "focus_range_eco": 774,
+    "focus_range_eco": 788,
     "focus_range_antiair": 702,
-    "focus_range_antishield": 546,
-    "sweep_min_army": 7,
+    "focus_range_antishield": 656,
+    "sweep_min_army": 6,
     "sweep_enemy_low": 29,
     "rally_cluster_min": 7,
-    "mech_macro_reserve": 2600
+    "mech_macro_reserve": 1600
   },
   "metadata": {
-    "generation": 1,
-    "candidate": 0,
+    "generation": 2,
+    "candidate": 2,
     "summary": {
-      "total": 8,
-      "valid": 8,
+      "total": 4,
+      "valid": 4,
       "wins": 0,
       "losses": 0,
-      "draws": 8,
+      "draws": 4,
       "errors": 0,
       "win_rate": 0.0,
       "avg_win_seconds": null,
-      "score": 0.4985
+      "score": 0.3544
     }
   }
 }

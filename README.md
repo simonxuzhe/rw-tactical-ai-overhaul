@@ -99,6 +99,18 @@
   | v1.1 `gen1_c0` `1.0× vs 1.50×`（Hard 等效） | 4 | `0.2118` | 0/4（`13v764`、`24v330`、`2v1056`、`13v494`） |
 - **关键寻优参数（`gen1_c0`）**：`expand_airfac_credits: 1881→1699`、`expand_max_prod_factories: 4→3`、`retreat_land_hp: 0.42→0.50`（半血即撤保主力吃维修球）、`retreat_air_hp: 0.49→0.44`、`focus_range_eco: 639→774`、`sweep_min_army: 10→7`、`rally_cluster_min: 6→7`、`mech_macro_reserve` 稳定在 `2600`。
 
+### v1.2 前期 T1 坦克集火 & 火炮风筝拉扯（`Impossible` 胜率 75%，首次打穿 `1.50×` Hard！）
+- [x] **新增 T1 核心微操覆写（零属性改动）**：
+  - `tank.ini` + `tac_ai_focus_early.template`：前期集火优先切敌方火炮与矿机。
+  - `artillery.ini` + `tac_ai_arty_kite.template`：**190 码内有敌立即后撤放风筝**，安全时点射炮塔与矿机。
+- [x] **修复开局抢矿与机甲启动节奏**：`tac_ai_wave_rally.template` 延后至 `tac_hv_eco > 1` 才触发（不再把开局兵拽回基地送中矿）；地面撤退线调回 `0.38`；机甲零闲置爆兵提前至 **1 座 T2 矿机** 启动。
+- [x] **真实战绩大跃升（4 路并行，`Desert` + `Lava Vortex`，`speed=20`，`max_wall=120s`，零报错）**：
+  | 对照场景 | v1.1 | **v1.2** | 关键数据 |
+  | --- | --- | --- | --- |
+  | `Impossible vs Impossible`（8 局） | `4/8`（50%），`0.5067` | **`6/8`（75%！），`0.6687`（+0.1620）** | `Desert` 从 `1/4 →` **`3/4`**（`738v29`/`808v21`/`761v27`）；`Lava Vortex` **`3/4`**（`1170v22`/`1074v19`/`941v110`） |
+  | `1.0× vs 1.50×`（Hard 等效） | `0/4`，`0.2118` | **`0.3513` → 寻优 `gen2_c2` `0.3544`** | 28 局寻优中在 `Desert` **4 次击败 `1.50×` Hard**（`632v23`、`669v32`、`224v23`、`686v25`，均 `ext=6v0`！） |
+- **v1.2 `gen2_c2` 回写参数**：`expand_airfac_credits: 1699→1200`（触底！空军厂越快越好）、`mech_macro_reserve: 2000→1600`（触底！机甲爆兵越早越好）、`ext_t2_credits: 1600→1472`、`expand_max_prod_factories: 3→4`、`retreat_air_hp: 0.44→0.48`、`focus_range_eco: 774→788`、`focus_range_antishield: 546→656`、`sweep_min_army: 7→6`。
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试

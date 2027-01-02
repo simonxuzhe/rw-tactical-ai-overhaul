@@ -1,0 +1,49 @@
+[core]
+autoTriggerCheckRate: every8Frames
+
+[hiddenAction_tacArtyKiteBack]
+autoTrigger: if self.isControlledByAI() and self.completed and numberOfUnitsInEnemyTeam(withinRange=190, greaterThan=0)
+debugMessage: [TAC-ARTY-KITE] team=%{self.teamId()}
+addActionCooldownTime: 4s
+clearAllWaypoints: true
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 4s
+addWaypoint_target_nearestUnit_tagged: tac_defense_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 2000
+addWaypoint_target_mapMustBeReachable: true
+addWaypoint_triggerActionIfFailed: tacArtyKiteBase
+
+[hiddenAction_tacArtyKiteBase]
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_maxTime: 4s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: own
+addWaypoint_target_nearestUnit_maxRange: 3000
+addWaypoint_target_mapMustBeReachable: true
+
+[hiddenAction_tacArtySnipeTurret]
+autoTrigger: if self.isControlledByAI() and self.completed and numberOfUnitsInEnemyTeam(withinRange=200, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_turret_line', withinRange=540, greaterThan=0)
+debugMessage: [TAC-ARTY-TURRET] team=%{self.teamId()}
+addActionCooldownTime: 7s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 7s
+addWaypoint_target_nearestUnit_tagged: tac_turret_line
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 540
+addWaypoint_target_mapMustBeReachable: false
+
+[hiddenAction_tacArtySnipeEco]
+autoTrigger: if self.isControlledByAI() and self.completed and numberOfUnitsInEnemyTeam(withinRange=200, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_turret_line', withinRange=540, lessThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_base_anchor', withinRange=560, greaterThan=0)
+debugMessage: [TAC-ARTY-ECO] team=%{self.teamId()}
+addActionCooldownTime: 7s
+addWaypoint_type: attack
+addWaypoint_prepend: true
+addWaypoint_maxTime: 7s
+addWaypoint_target_nearestUnit_tagged: tac_base_anchor
+addWaypoint_target_nearestUnit_team: enemy
+addWaypoint_target_nearestUnit_maxRange: 560
+addWaypoint_target_mapMustBeReachable: false
