@@ -2,7 +2,7 @@
 autoTriggerCheckRate: every8Frames
 
 [hiddenAction_tacAutoQueueMechHeavyMissile]
-autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and self.resource.credits >= 9500 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and (numberOfUnitsInEnemyTeam(withTag='tac_hv_air', greaterThan=1) or numberOfUnitsInEnemyTeam(withTag='tac_hv_experimental', greaterThan=0))
+autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and self.resource.credits >= 9500 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and (numberOfUnitsInEnemyTeam(withTag='tac_hv_air', greaterThan=0) or numberOfUnitsInEnemyTeam(withTag='tac_hv_experimental', greaterThan=0) or self.resource.credits >= 12000)
 addActionCooldownTime: 4s
 alsoQueueAction: tacDoProduceMechHeavyMissile
 
@@ -13,7 +13,7 @@ debugMessage: [TAC-PROD-MECHHVYMSL] team=%{self.teamId()}
 produceUnits: mechHeavyMissile
 
 [hiddenAction_tacAutoQueueMechLightning]
-autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and self.resource.credits >= 6200 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_shielded', greaterThan=1)
+autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and self.resource.credits >= 6200 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and (numberOfUnitsInEnemyTeam(withTag='tac_shielded', greaterThan=0) or self.resource.credits >= 11000)
 addActionCooldownTime: 4s
 alsoQueueAction: tacDoProduceMechLightning
 
@@ -24,7 +24,7 @@ debugMessage: [TAC-PROD-MECHLIGHT] team=%{self.teamId()}
 produceUnits: mechLightning
 
 [hiddenAction_tacAutoQueueMechArtillery]
-autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and self.resource.credits >= 3200 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_turret_line', greaterThan=2)
+autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and self.resource.credits >= 3200 and self.resource.credits < 11000 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInEnemyTeam(withTag='tac_turret_line', greaterThan=2)
 addActionCooldownTime: 4s
 alsoQueueAction: tacDoProduceMechArtillery
 
@@ -35,7 +35,7 @@ debugMessage: [TAC-PROD-MECHARTY] team=%{self.teamId()}
 produceUnits: mechArtillery
 
 [hiddenAction_tacAutoQueueMechMissile]
-autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and ((self.resource.credits >= 2600 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and (numberOfUnitsInEnemyTeam(withTag='tac_hv_air', greaterThan=0) or numberOfUnitsInTeam(withTag='tac_core_t1', greaterThan=3))) or (self.resource.credits >= 1050 and numberOfUnitsInEnemyTeam(withinRange=650, greaterThan=0)))
+autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and ((self.resource.credits >= 2800 and self.resource.credits < 11000 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and (numberOfUnitsInEnemyTeam(withTag='tac_hv_air', greaterThan=0) or numberOfUnitsInTeam(withTag='tac_core_t1', greaterThan=3))) or (self.resource.credits >= 1050 and numberOfUnitsInEnemyTeam(withinRange=650, greaterThan=0)))
 addActionCooldownTime: 3s
 alsoQueueAction: tacDoProduceMechMissile
 
@@ -46,7 +46,7 @@ debugMessage: [TAC-PROD-MECHMISSILE] team=%{self.teamId()}
 produceUnits: mechMissile
 
 [hiddenAction_tacAutoQueueMechGun]
-autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and ((self.resource.credits >= 2400 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1)) or (self.resource.credits >= 700 and numberOfUnitsInEnemyTeam(withinRange=650, greaterThan=0)))
+autoTrigger: if self.isControlledByAI() and self.completed and self.queueSize(empty=true) and ((self.resource.credits >= 2600 and self.resource.credits < 11000 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1)) or (self.resource.credits >= 700 and numberOfUnitsInEnemyTeam(withinRange=650, greaterThan=0)))
 addActionCooldownTime: 3s
 alsoQueueAction: tacDoProduceMechGun
 

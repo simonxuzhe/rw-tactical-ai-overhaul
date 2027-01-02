@@ -2,7 +2,7 @@
 autoTriggerCheckRate: every8Frames
 
 [hiddenAction_tacWaveRegroup]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withinRange=620, lessThan=1) and numberOfUnitsInEnemyTeam(greaterThan=15) and numberOfUnitsInTeam(withTag='tac_combat', greaterThan=3) and numberOfUnitsInTeam(withTag='tac_combat', withinRange=420, lessThan=6)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and numberOfUnitsInEnemyTeam(withinRange=620, lessThan=1) and numberOfUnitsInEnemyTeam(greaterThan=15) and numberOfUnitsInTeam(withTag='tac_combat', greaterThan=3) and numberOfUnitsInTeam(withTag='tac_combat', withinRange=420, lessThan=7)
 debugMessage: [TAC-WAVE-RALLY] team=%{self.teamId()}
 addActionCooldownTime: 10s
 addWaypoint_type: move

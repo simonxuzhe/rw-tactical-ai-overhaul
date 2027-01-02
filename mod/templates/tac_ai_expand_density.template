@@ -1,5 +1,5 @@
 [hiddenAction_tacQueueAirFactory]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 1881 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 1699 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
 addActionCooldownTime: 35s
 alsoQueueAction: tacDoBuildAirFactory
 
@@ -11,7 +11,7 @@ debugMessage: [TAC-BUILD-AIRFAC] team=%{self.teamId()}
 spawnUnits: airFactory(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=140)
 
 [hiddenAction_tacQueueMechFactoryT2]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 7477 and numberOfUnitsInTeam(withTag='tac_prod_factory', lessThan=4) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 7477 and numberOfUnitsInTeam(withTag='tac_prod_factory', lessThan=3) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
 addActionCooldownTime: 50s
 alsoQueueAction: tacDoBuildMechFactoryT2
 

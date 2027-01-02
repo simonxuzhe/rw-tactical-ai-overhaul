@@ -22,30 +22,32 @@ class ParamSpec:
 # Defaults match current v0.5 mod/ values exactly.
 PARAM_SPECS: list[ParamSpec] = [
     # Economy extractor upgrade thresholds (extractor_t1/t2/t3.ini)
-    ParamSpec("ext_t2_credits", "int", 1400, 800, 3200, 350),
-    ParamSpec("ext_t3_credits", "int", 4000, 2800, 7500, 650),
-    ParamSpec("ext_oc_credits", "int", 8000, 5500, 14000, 1200),
+    ParamSpec("ext_t2_credits", "int", 2292, 800, 3200, 350),
+    ParamSpec("ext_t3_credits", "int", 3542, 2800, 7500, 650),
+    ParamSpec("ext_oc_credits", "int", 7277, 5500, 14000, 1200),
     # Base density expansion thresholds (tac_ai_expand_density.template)
-    ParamSpec("expand_airfac_credits", "int", 1800, 1200, 5000, 500),
+    ParamSpec("expand_airfac_credits", "int", 1881, 1200, 5000, 500),
     ParamSpec("expand_mechfac_credits", "int", 7477, 4000, 11000, 1000),
-    ParamSpec("expand_repbay_credits", "int", 2200, 1800, 6000, 600),
-    ParamSpec("expand_laserdef_credits", "int", 1800, 1500, 5500, 550),
-    ParamSpec("expand_expfac_credits", "int", 12327, 9000, 20000, 1500),
-    ParamSpec("expand_max_prod_factories", "int", 3, 2, 8, 1.0),
+    ParamSpec("expand_repbay_credits", "int", 2443, 1800, 6000, 600),
+    ParamSpec("expand_laserdef_credits", "int", 2353, 1500, 5500, 550),
+    ParamSpec("expand_expfac_credits", "int", 11512, 9000, 20000, 1500),
+    ParamSpec("expand_max_prod_factories", "int", 4, 2, 8, 1.0),
     # VIP retreat HP ratios (tac_ai_retreat_land/air.template)
     ParamSpec("retreat_land_hp", "float", 0.42, 0.15, 0.55, 0.06),
-    ParamSpec("retreat_air_hp", "float", 0.42, 0.18, 0.58, 0.06),
-    ParamSpec("retreat_recover_hp", "float", 0.81, 0.65, 0.95, 0.05),
+    ParamSpec("retreat_air_hp", "float", 0.49, 0.18, 0.58, 0.06),
+    ParamSpec("retreat_recover_hp", "float", 0.83, 0.65, 0.95, 0.05),
     # Focus-fire detection/engagement ranges (hard engine cap: withinRange <= 1000)
-    ParamSpec("focus_range_heavy", "int", 617, 420, 900, 70),
-    ParamSpec("focus_range_eco", "int", 560, 400, 900, 70),
-    ParamSpec("focus_range_antiair", "int", 680, 420, 900, 70),
-    ParamSpec("focus_range_antishield", "int", 667, 400, 900, 70),
+    ParamSpec("focus_range_heavy", "int", 691, 420, 900, 70),
+    ParamSpec("focus_range_eco", "int", 639, 400, 900, 70),
+    ParamSpec("focus_range_antiair", "int", 702, 420, 900, 70),
+    ParamSpec("focus_range_antishield", "int", 605, 400, 900, 70),
     # Late-game sweep & finish triggers (tac_ai_finish_sweep.template)
-    ParamSpec("sweep_min_army", "int", 12, 4, 24, 3.0),
-    ParamSpec("sweep_enemy_low", "int", 25, 10, 45, 5.0),
+    ParamSpec("sweep_min_army", "int", 10, 4, 24, 3.0),
+    ParamSpec("sweep_enemy_low", "int", 27, 10, 45, 5.0),
     # Wave-rally deathball regrouping (tac_ai_wave_rally.template)
     ParamSpec("rally_cluster_min", "int", 6, 3, 12, 2.0),
+    # Mech macro reserve floor (tac_ai_mech_macro_t1/t2.template)
+    ParamSpec("mech_macro_reserve", "int", 2600, 1600, 4800, 500),
 ]
 
 SPEC_BY_NAME: dict[str, ParamSpec] = {s.name: s for s in PARAM_SPECS}

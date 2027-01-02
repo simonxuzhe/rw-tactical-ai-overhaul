@@ -87,6 +87,18 @@
   | v1.0.1 `1.0× vs 1.50×`（Hard 等效） | `0.2092` | 0/4（`11v498`、`17v423`、`9v1078`、`6v951`） |
 - **v1.1 明确下一步**：存档显示优势局中 `mechFactory` 无上限升级到了 **`59` 座 `tac_mechFactoryT2`**；下一版应（1）给 `mech_factory.ini` 的 `[action_upgrade]` 加上 `tac_mechfac_t2` 数量上限，（2）把 `produceUnits:` 储备线再抬高并与 `ext_t2_credits` 对齐，并让 `tac_ai_mech_macro_t2` 在 `credits >= 15000` 时优先爆 `mechLightning` / `mechHeavyMissile` 而非 `mechGun`，（3）在 `1.25×` 做 `--repeats 2` 低方差寻优，力求稳定全图通吃 `1.25×` 并再次冲击 `1.50×` Hard。
 
+### v1.1 封顶 T2 机甲厂、分层后期爆兵 & 40 局低方差 `1.25×` 寻优
+- [x] **精准封顶 `mechFactoryT2`**：给 `mech_factory_t2.ini` 加 `tac_mechfac_t2` 标签，并在 `mech_factory.ini` 限制 `> 3` 座后禁用升级。实测从 **`59` 座精确压至 `4` 座**（同场原版仍升 `14~16` 座）。
+- [x] **分层后期爆兵**：`tac_ai_mech_macro_t2.template` 在 `credits >= 11000` 后停排低价 `mechGun`/`mechMissile`/`mechArtillery`，全额转向 `mechLightning` + `mechHeavyMissile`。实测优势局兵种结构：`tac_mechMissile` **`365~391`**、`tac_mechGun` **`85~92`**、`tac_mechLightning` **`8`**、`tac_mechHeavyMissile` **`4~8`**。
+- [x] **寻优平台扩至 20 项参数（新增 `mech_macro_reserve`）**，并完成 `--repeats 2` 低方差 **40 局 `1.0× vs 1.25×` 进化寻优**（4 路并行，`Desert` + `Lava Vortex`，零报错）：
+  | 版本 / 场景 | 局数 | 综合评分 (`score`) | 实测结论 |
+  | --- | --- | --- | --- |
+  | v1.0.1 `1.0× vs 1.25×` | 4 | `0.3525` | 1/4 优势（未封顶 `mechFactoryT2`） |
+  | v1.1 基线 `1.0× vs 1.25×` | 8 | `0.4135` | 3/8 优势（较 v1.0.1 +0.0610） |
+  | **v1.1 `gen1_c0` `1.0× vs 1.25×`（已回写 `mod/`）** | **8** | **`0.4985`** | **4/8 碾压（`822v36`、`646v23`、`627v24`、`829v41`，含 2 局 `Lava Vortex 20v0`）** |
+  | v1.1 `gen1_c0` `1.0× vs 1.50×`（Hard 等效） | 4 | `0.2118` | 0/4（`13v764`、`24v330`、`2v1056`、`13v494`） |
+- **关键寻优参数（`gen1_c0`）**：`expand_airfac_credits: 1881→1699`、`expand_max_prod_factories: 4→3`、`retreat_land_hp: 0.42→0.50`（半血即撤保主力吃维修球）、`retreat_air_hp: 0.49→0.44`、`focus_range_eco: 639→774`、`sweep_min_army: 10→7`、`rally_cluster_min: 6→7`、`mech_macro_reserve` 稳定在 `2600`。
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试

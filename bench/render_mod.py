@@ -232,6 +232,26 @@ def _apply_params(dst_dir: Path, params: dict[str, int | float]) -> None:
     )
     wr.write_text(t, encoding="utf-8")
 
+    # 7. Mech macro reserve floor (T1 & T2)
+    gun_reserve = int(p["mech_macro_reserve"])
+    msl_reserve = gun_reserve + 200
+    for tpl_name in ("tac_ai_mech_macro_t1.template", "tac_ai_mech_macro_t2.template"):
+        mp = dst_dir / "templates" / tpl_name
+        t = mp.read_text(encoding="utf-8")
+        t = _replace_once(
+            t,
+            r"(\[hiddenAction_tacAutoQueueMechMissile\][\s\S]*?\(\(self\.resource\.credits\s*>=\s*)\d+",
+            rf"\g<1>{msl_reserve}",
+            f"{tpl_name}.mechMissile_reserve",
+        )
+        t = _replace_once(
+            t,
+            r"(\[hiddenAction_tacAutoQueueMechGun\][\s\S]*?\(\(self\.resource\.credits\s*>=\s*)\d+",
+            rf"\g<1>{gun_reserve}",
+            f"{tpl_name}.mechGun_reserve",
+        )
+        mp.write_text(t, encoding="utf-8")
+
 
 def _apply_ab_isolation(dst_dir: Path, tactical_team_id: int) -> None:
     mod_info = (

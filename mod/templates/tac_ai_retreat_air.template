@@ -3,7 +3,7 @@ autoTriggerCheckRate: every8Frames
 autoTriggerCooldownTime: 1.5s
 
 [hiddenAction_tacRetreatStart]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.49
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.hp < self.maxHp * 0.44
 debugMessage: [TAC-RETREAT-AIR] team=%{self.teamId()}
 addActionCooldownTime: 8s
 temporarilyAddTags: tac_retreating
