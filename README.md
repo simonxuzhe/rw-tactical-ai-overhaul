@@ -75,6 +75,18 @@
   | `1.0× vs 1.50×`（Hard 等效） | `0.2120` | 0/4，明确跌落点在 **`1.25× ~ 1.50×`** 之间 |
 - **关键寻优发现（`gen2_c0`）**：`ext_t2_credits: 1400→2292`（先出兵防速推再升 T2）、`ext_t3_credits: 4000→3542`、`ext_oc_credits: 8000→7277`（一旦站稳加速 T3/超频）、`expand_max_prod_factories: 3→4`、`retreat_air_hp: 0.42→0.49`、`focus_range_heavy: 617→691`、`sweep_min_army: 12→10`。
 
+### v1.0 / v1.0.1 零闲置 `produceUnits:` S 级机甲爆兵引擎（零作弊）
+- [x] **底层机制验证（`game-lib.jar` / `ag.class`）**：确认 `builtFrom_*_isLocked` 无法锁定旧式硬编码工厂（`landFactory`/`airFactory`/`commandCenter`），但自定义 INI 工厂（`mechFactory`/`mechFactoryT2`）原生支持 `alsoQueueAction` + `produceUnits:`。
+- [x] **零闲置机甲爆兵模板（严格原版造价与 `buildSpeed`）**：新增 `tac_ai_mech_macro_t1.template`（`mechGun`/`mechMissile`）与 `tac_ai_mech_macro_t2.template`（新增 `mechArtillery`/`mechLightning`/`mechHeavyMissile`），v1.0.1 加入**经济保护储备线**（`tac_hv_eco > 1` 且 `credits >= 2400~9500`）与**遇袭紧急防卫旁路**（`650` 内有敌且 `credits >= 700/1050` 即出兵）；并在 `scout.ini`/`helicopter.ini`/`interceptor.ini` 追加 `[ai]` `maxGlobal` 压制。
+- [x] **诚实基准对照（4 路并行，`Desert` + `Lava Vortex`，`speed=20`，`max_wall=120s`，零报错）**：
+  | 版本 / 场景 | 综合评分 (`score`) | 关键实测数据 |
+  | --- | --- | --- |
+  | v0.9（`gen2_c0`）`1.0× vs 1.25×` | **`0.4894`** | `Desert` **2/2 横扫 `1.25×`**（`286v23`、`299v10`） |
+  | v1.0（无储备保护）`1.0× vs 1.25×` | `0.2165` | `produceUnits:` 正常加载，但低门槛（`$700/$1050`）抽干资金饿死 T2 矿机 |
+  | **v1.0.1（储备保护+急防）`1.0× vs 1.25×`** | **`0.3525`** | `Desert T2 vs T1` 实机暴出 **`234 mechGun + 246 mechMissile`（480 台主力机甲）** 打出 **`540v31`**（`ext=6v0`、`fit=0.779`）！但其余 3 局未稳住前期节奏 |
+  | v1.0.1 `1.0× vs 1.50×`（Hard 等效） | `0.2092` | 0/4（`11v498`、`17v423`、`9v1078`、`6v951`） |
+- **v1.1 明确下一步**：存档显示优势局中 `mechFactory` 无上限升级到了 **`59` 座 `tac_mechFactoryT2`**；下一版应（1）给 `mech_factory.ini` 的 `[action_upgrade]` 加上 `tac_mechfac_t2` 数量上限，（2）把 `produceUnits:` 储备线再抬高并与 `ext_t2_credits` 对齐，并让 `tac_ai_mech_macro_t2` 在 `credits >= 15000` 时优先爆 `mechLightning` / `mechHeavyMissile` 而非 `mechGun`，（3）在 `1.25×` 做 `--repeats 2` 低方差寻优，力求稳定全图通吃 `1.25×` 并再次冲击 `1.50×` Hard。
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试
