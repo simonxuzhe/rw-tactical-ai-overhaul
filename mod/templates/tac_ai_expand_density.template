@@ -59,7 +59,7 @@ debugMessage: [TAC-BUILD-EXPFAC] team=%{self.teamId()}
 spawnUnits: experimentalLandFactory(gridAlign=true, skipIfOverlapping=true, offsetRandomXY=180)
 
 [hiddenAction_tacQueueMechFactoryT1]
-autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2800 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_prod_factory', lessThan=3) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
+autoTrigger: if self.isControlledByAI() and self.completed and not self.tags(includes='tac_retreating') and self.queueSize(empty=true) and self.isOverOpenLand() and self.resource.credits >= 2400 and numberOfUnitsInTeam(withTag='tac_hv_eco', greaterThan=1) and numberOfUnitsInTeam(withTag='tac_prod_factory', lessThan=3) and numberOfUnitsInTeam(withTag='tac_base_anchor', withinRange=700, greaterThan=0) and numberOfUnitsInEnemyTeam(withinRange=550, lessThan=1)
 addActionCooldownTime: 35s
 alsoQueueAction: tacDoBuildMechFactoryT1
 

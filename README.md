@@ -111,6 +111,16 @@
   | `1.0× vs 1.50×`（Hard 等效） | `0/4`，`0.2118` | **`0.3513` → 寻优 `gen2_c2` `0.3544`** | 28 局寻优中在 `Desert` **4 次击败 `1.50×` Hard**（`632v23`、`669v32`、`224v23`、`686v25`，均 `ext=6v0`！） |
 - **v1.2 `gen2_c2` 回写参数**：`expand_airfac_credits: 1699→1200`（触底！空军厂越快越好）、`mech_macro_reserve: 2000→1600`（触底！机甲爆兵越早越好）、`ext_t2_credits: 1600→1472`、`expand_max_prod_factories: 3→4`、`retreat_air_hp: 0.44→0.48`、`focus_range_eco: 774→788`、`focus_range_antishield: 546→656`、`sweep_min_army: 7→6`。
 
+### v1.3.1 放弃废铁悬浮坦克、重炮/机甲火炮风筝拉扯 & 8 局消融验证
+- [x] **实机确认 `hoverTank` 确为低效单位**：不投入任何资源强化悬浮坦克，将风筝拉扯模板 `tac_ai_arty_kite.template` 扩展至 `heavy_artillery.ini` 与 `mech_artillery.ini`，并在 `bench/params.py` 将 `expand_airfac_credits` 与 `mech_macro_reserve` 下界放宽至 `1000`。
+- [x] **8 局消融排雷**：v1.3 初版同时给 `mechMissile`/`mechGun` 挂 `tac_ai_focus_early`、添加中期 `$5000 mechEngineer` 队列及 `$1400` 扩建 T1 机甲厂，导致 `1.0× vs 1.50×` 暴跌至 `0.2090`（`0/8`）；v1.3.1 果断回退这 3 项副作用，仅保留重炮/机甲火炮风筝与更宽寻优边界。
+- [x] **双 8 局低方差实测（4 路并行，`Desert` + `Lava Vortex`，`speed=20`，`max_wall=120s`，零报错）**：
+  | 对照场景 | 局数 | 综合评分 (`score`) | 实测战绩 |
+  | --- | --- | --- | --- |
+  | `Impossible vs Impossible` | 8 | **`0.6430`** | **`6/8`（75%！）** — `Desert` **`3/4`**（`788v22`/`797v25`/`774v23`），`Lava Vortex` **`3/4`**（`1205v8`/`1229v34`/`1063v42`） |
+  | `1.0× vs 1.50×`（Hard 等效，v1.3 初版） | 8 | `0.2090` | `0/8`（消融证实 `focus_early` 顶掉防空集火 + `$5000` 维修官抽干主力资金） |
+  | **`1.0× vs 1.50×`（Hard 等效，v1.3.1）** | **8** | **`0.3347`** | **`Desert` `2/4`（50%！）**（`669v30` `ext=6v0`、`198v61` `ext=5v1`）；`Lava Vortex` `0/4` |
+
 > 所有自动战术触发器（`[hiddenAction_*]`）与工厂出兵锁定（`builtFrom_*_isLocked`）均已使用 `self.isControlledByAI()` 门控，**不会接管或锁定人类玩家的单位**。
 
 ## 如何跑「友方战术 AI vs 敌方纯原版 AI」公平对照测试
